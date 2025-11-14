@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillShare - 技能互换社交平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#ec4899',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md fixed w-full z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-hands-helping text-primary text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-gray-800">SkillShare</span>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="#home" class="border-b-2 border-primary text-gray-900 inline-flex items-center px-1 pt-1 text-sm font-medium">首页</a>
+                        <a href="#explore" class="text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 text-sm font-medium">发现</a>
+                        <a href="#matches" class="text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 text-sm font-medium">匹配</a>
+                        <a href="#messages" class="text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 text-sm font-medium">消息</a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <button class="bg-primary text-white p-1 rounded-full hover:bg-indigo-700 focus:outline-none mr-4">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="relative">
+                        <button class="bg-gray-200 rounded-full overflow-hidden w-8 h-8 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Profile" class="w-full h-full object-cover">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="pt-16 pb-20">
+        <!-- 首页横幅 -->
+        <section id="home" class="bg-gradient-to-r from-primary to-secondary text-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h1 class="text-4xl font-bold mb-4">用技能换技能，无需金钱</h1>
+                        <p class="text-xl mb-6">加入全球最大免费技能互换社区，与全球用户分享你的专长，学习你想掌握的新技能。</p>
+                        <div class="flex space-x-4">
+                            <button class="bg-white text-primary font-semibold py-3 px-6 rounded-lg hover:bg-gray-100 transition duration-300">
+                                开始使用
+                            </button>
+                            <button class="bg-transparent border-2 border-white text-white font-semibold py-3 px-6 rounded-lg hover:bg-white hover:text-primary transition duration-300">
+                                了解更多
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1471&q=80" alt="Skill Exchange" class="rounded-lg shadow-xl max-w-full h-auto">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能介绍 -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">为什么选择 SkillShare?</h2>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">我们致力于打造一个基于信任、互利和共同成长的技能互换社区</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white mb-4">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">智能匹配</h3>
+                        <p class="text-gray-600">基于技能标签和兴趣爱好，精准连接有互补需求的用户</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white mb-4">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">内置通讯</h3>
+                        <p class="text-gray-600">安全便捷的即时通讯工具，方便约定线下或线上课程</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <div class="w-12 h-12 rounded-full bg-accent flex items-center justify-center text-white mb-4">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">信誉体系</h3>
+                        <p class="text-gray-600">完整的信誉评价系统，建立可靠的社区环境</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 发现页面 -->
+        <section id="explore" class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900">发现技能</h2>
+                    <div class="flex space-x-2">
+                        <button class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-100">热门</button>
+                        <button class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-100">最新</button>
+                        <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-indigo-700">附近</button>
+                    </div>
+                </div>
+                
+                <!-- 技能卡片网格 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- 技能卡片 1 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="编程" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-semibold text-lg text-gray-900">JavaScript 编程</h3>
+                                <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-1 rounded-full">在线</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mt-2">提供者: Alex Chen</p>
+                            <div class="mt-3 flex flex-wrap gap-1">
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">前端开发</span>
+                                <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">React</span>
+                                <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">Node.js</span>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <span class="text-sm text-gray-600 ml-1">4.8 (120)</span>
+                                </div>
+                                <button class="text-primary hover:text-indigo-700 text-sm font-medium">
+                                    <i class="fas fa-exchange-alt mr-1"></i>交换
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 技能卡片 2 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="摄影" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-semibold text-lg text-gray-900">人像摄影技巧</h3>
+                                <span class="bg-orange-100 text-orange-800 text-xs font-medium px-2 py-1 rounded-full">线下</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mt-2">提供者: Sarah Johnson</p>
+                            <div class="mt-3 flex flex-wrap gap-1">
+                                <span class="bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded">人像摄影</span>
+                                <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded">Lightroom</span>
+                                <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">构图</span>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <span class="text-sm text-gray-600 ml-1">4.9 (85)</span>
+                                </div>
+                                <button class="text-primary hover:text-indigo-700 text-sm font-medium">
+                                    <i class="fas fa-exchange-alt mr-1"></i>交换
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 技能卡片 3 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="新闻" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-semibold text-lg text-gray-900">英语新闻阅读</h3>
+                                <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-1 rounded-full">在线</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mt-2">提供者: Michael Wang</p>
+                            <div class="mt-3 flex flex-wrap gap-1">
+                                <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">英语学习</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">新闻解读</span>
+                                <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">词汇扩展</span>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <span class="text-sm text-gray-600 ml-1">4.7 (210)</span>
+                                </div>
+                                <button class="text-primary hover:text-indigo-700 text-sm font-medium">
+                                    <i class="fas fa-exchange-alt mr-1"></i>交换
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 技能卡片 4 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="瑜伽" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-semibold text-lg text-gray-900">基础瑜伽教学</h3>
+                                <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-1 rounded-full">在线</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mt-2">提供者: Emma Liu</p>
+                            <div class="mt-3 flex flex-wrap gap-1">
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">瑜伽</span>
+                                <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">健康生活</span>
+                                <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">减压</span>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <span class="text-sm text-gray-600 ml-1">4.9 (150)</span>
+                                </div>
+                                <button class="text-primary hover:text-indigo-700 text-sm font-medium">
+                                    <i class="fas fa-exchange-alt mr-1"></i>交换
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 匹配页面 -->
+        <section id="matches" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8">我的匹配</h2>
+                
+                <!-- 匹配状态 -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">待确认的匹配</h3>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16" />
+                            </div>
+                            <div class="ml-4 flex-1">
+                                <h4 class="font-medium text-gray-900">您有一个新的技能匹配请求</h4>
+                                <p class="text-gray-600 text-sm">用户 Jessica 想要用她的网页设计技能换取您的英语口语技能</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-indigo-700">接受</button>
+                                <button class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300">拒绝</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 进行中的交换 -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">进行中的技能交换</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- 交换项目 1 -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow duration-300">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">英语口语练习 ↔ 基础摄影技巧</h4>
+                                    <p class="text-gray-600 text-sm mt-1">与 David 的交换</p>
+                                </div>
+                                <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded-full">进行中</span>
+                            </div>
+                            <div class="mt-4 flex items-center">
+                                <div class="flex -space-x-2">
+                                    <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                    <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                </div>
+                                <div class="ml-3 text-sm text-gray-500">
+                                    下次课程: 明天 19:00
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between">
+                                <button class="text-primary hover:text-indigo-700 text-sm font-medium">
+                                    <i class="fas fa-comment mr-1"></i>联系
+                                </button>
+                                <button class="text-gray-600 hover:text-gray-900 text-sm font-medium">
+                                    <i class="fas fa-calendar mr-1"></i>安排课程
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 交换项目 2 -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow duration-300">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">吉他基础 ↔ 法语入门</h4>
+                                    <p class="text-gray-600 text-sm mt-1">与 Sophia 的交换</p>
+                                </div>
+                                <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-1 rounded-full">已完成</span>
+                            </div>
+                            <div class="mt-4 flex items-center">
+                                <div class="flex -space-x-2">
+                                    <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                    <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                </div>
+                                <div class="ml-3 text-sm text-gray-500">
+                                    完成于 3 天前
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between">
+                                <button class="text-primary hover:text-indigo-700 text-sm font-medium">
+                                    <i class="fas fa-comment mr-1"></i>联系
+                                </button>
+                                <button class="text-gray-600 hover:text-gray-900 text-sm font-medium">
+                                    <i class="fas fa-star mr-1"></i>评价
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 消息页面 -->
+        <section id="messages" class="py-16 bg-gray-50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8">消息</h2>
+                
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <!-- 消息列表 -->
+                    <div class="flex">
+                        <!-- 联系人列表 -->
+                        <div class="w-1/3 border-r border-gray-200">
+                            <div class="p-4 border-b border-gray-200">
+                                <input type="text" placeholder="搜索联系人..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            <div class="overflow-y-auto" style="max-height: 500px;">
+                                <!-- 联系人 1 -->
+                                <div class="flex items-center p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer bg-blue-50">
+                                    <div class="flex-shrink-0">
+                                        <img class="h-12 w-12 rounded-full" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                    </div>
+                                    <div class="ml-4 flex-1 min-w-0">
+                                        <div class="flex justify-between">
+                                            <h4 class="text-sm font-medium text-gray-900 truncate">David Wilson</h4>
+                                            <span class="text-xs text-gray-500">10:30 AM</span>
+                                        </div>
+                                        <p class="text-sm text-gray-500 truncate">明天的英语课怎么样？</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- 联系人 2 -->
+                                <div class="flex items-center p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer">
+                                    <div class="flex-shrink-0">
+                                        <img class="h-12 w-12 rounded-full" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                    </div>
+                                    <div class="ml-4 flex-1 min-w-0">
+                                        <div class="flex justify-between">
+                                            <h4 class="text-sm font-medium text-gray-900 truncate">Sophia Zhang</h4>
+                                            <span class="text-xs text-gray-500">昨天</span>
+                                        </div>
+                                        <p class="text-sm text-gray-500 truncate">谢谢你的吉他教程！</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- 联系人 3 -->
+                                <div class="flex items-center p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer">
+                                    <div class="flex-shrink-0">
+                                        <img class="h-12 w-12 rounded-full" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                    </div>
+                                    <div class="ml-4 flex-1 min-w-0">
+                                        <div class="flex justify-between">
+                                            <h4 class="text-sm font-medium text-gray-900 truncate">Jessica Liu</h4>
+                                            <span class="text-xs text-gray-500">2天前</span>
+                                        </div>
+                                        <p class="text-sm text-gray-500 truncate">我想学习网页设计</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 聊天窗口 -->
+                        <div class="w-2/3 flex flex-col">
+                            <!-- 聊天头部 -->
+                            <div class="p-4 border-b border-gray-200 flex items-center">
+                                <div class="flex-shrink-0">
+                                    <img class="h-10 w-10 rounded-full" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-sm font-medium text-gray-900">David Wilson</h4>
+                                    <p class="text-xs text-green-500">在线</p>
+                                </div>
+                            </div>
+                            
+                            <!-- 消息内容 -->
+                            <div class="flex-1 p-4 overflow-y-auto bg-gray-50" style="max-height: 400px;">
+                                <!-- 接收的消息 -->
+                                <div class="flex mb-4">
+                                    <div class="flex-shrink-0">
+                                        <img class="h-8 w-8 rounded-full" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                    </div>
+                                    <div class="ml-2">
+                                        <div class="bg-white rounded-lg p-3 shadow-sm max-w-xs md:max-w-md">
+                                            <p class="text-sm text-gray-800">你好！很高兴能和你交换技能。我对英语口语很感兴趣，希望能提高日常对话能力。</p>
+                                        </div>
+                                        <p class="text-xs text-gray-500 mt-1">10:25 AM</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- 发送的消息 -->
+                                <div class="flex mb-4 justify-end">
+                                    <div class="mr-2">
+                                        <div class="bg-primary text-white rounded-lg p-3 shadow-sm max-w-xs md:max-w-md">
+                                            <p class="text-sm">你好 David！我也很高兴认识你。我正好想找一位练习英语口语的伙伴。我们可以先确定一个固定的时间吗？</p>
+                                        </div>
+                                        <p class="text-xs text-gray-500 mt-1 text-right">10:28 AM</p>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-8 h-8" />
+                                    </div>
+                                </div>
+                                
+                                <!-- 接收的消息 -->
+                                <div class="flex mb-4">
+                                    <div class="flex-shrink-0">
+                                        <img class="h-8 w-8 rounded-full" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                    </div>
+                                    <div class="ml-2">
+                                        <div class="bg-white rounded-lg p-3 shadow-sm max-w-xs md:max-w-md">
+                                            <p class="text-sm text-gray-800">太好了！我每周二和周四晚上都有空，大概7点到8点之间。你觉得可以吗？</p>
+                                        </div>
+                                        <p class="text-xs text-gray-500 mt-1">10:30 AM</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 输入框 -->
+                            <div class="p-4 border-t border-gray-200">
+                                <div class="flex">
+                                    <input type="text" placeholder="输入消息..." class="flex-1 px-3 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <button class="bg-primary text-white px-4 py-2 rounded-r-lg hover:bg-indigo-700">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 用户个人资料页面 -->
+        <section class="py-16 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8">我的资料</h2>
+                
+                <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                    <!-- 个人资料头部 -->
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="bg-gray-200 border-2 border-dashed rounded-xl w-24 h-24" />
+                            </div>
+                            <div class="ml-6">
+                                <h3 class="text-xl font-bold text-gray-900">Alex Chen</h3>
+                                <p class="text-gray-600 mt-1">前端开发工程师 | 摄影爱好者</p>
+                                <div class="mt-2 flex items-center">
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <span class="ml-1 text-gray-700">4.8 (120 评价)</span>
+                                    <span class="mx-2 text-gray-300">•</span>
+                                    <span class="text-gray-700">完成 24 次交换</span>
+                                </div>
+                            </div>
+                            <div class="ml-auto">
+                                <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+                                    编辑资料
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 个人资料内容 -->
+                    <div class="p-6">
+                        <!-- 技能标签 -->
+                        <div class="mb-8">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">我的技能标签</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">JavaScript</span>
+                                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">React</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Node.js</span>
+                                <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">CSS</span>
+                                <span class="bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-sm">HTML</span>
+                                <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm">Vue.js</span>
+                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">摄影</span>
+                                <span class="bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-sm">图像处理</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 可提供的技能 -->
+                        <div class="mb-8">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">我可以提供</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <div>
+                                        <p class="font-medium text-gray-900">前端开发指导</p>
+                                        <p class="text-gray-600 text-sm">帮助初学者掌握 HTML, CSS, JavaScript 基础知识，以及 React/Vue 框架的使用。</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <div>
+                                        <p class="font-medium text-gray-900">摄影基础教学</p>
+                                        <p class="text-gray-600 text-sm">教授相机操作、构图技巧、光线运用等基础知识，适合摄影新手。</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 想学习的技能 -->
+                        <div class="mb-8">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">我想学习</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-graduation-cap text-primary mt-1 mr-2"></i>
+                                    <div>
+                                        <p class="font-medium text-gray-900">英语口语</p>
+                                        <p class="text-gray-600 text-sm">希望提高日常英语对话能力，特别是商务沟通方面的表达。</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-graduation-cap text-primary mt-1 mr-2"></i>
+                                    <div>
+                                        <p class="font-medium text-gray-900">吉他演奏</p>
+                                        <p class="text-gray-600 text-sm">对吉他演奏很感兴趣，希望从基础指法开始学习。</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 成就徽章 -->
+                        <div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">我的成就</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="border border-gray-200 rounded-lg p-4 text-center">
+                                    <div class="mx-auto bg-yellow-100 w-12 h-12 rounded-full flex items-center justify-center mb-2">
+                                        <i class="fas fa-medal text-yellow-600"></i>
+                                    </div>
+                                    <p class="font-medium text-gray-900">热心导师</p>
+                                    <p class="text-xs text-gray-500">完成10次教学</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-4 text-center">
+                                    <div class="mx-auto bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mb-2">
+                                        <i class="fas fa-user-friends text-blue-600"></i>
+                                    </div>
+                                    <p class="font-medium text-gray-900">社交达人</p>
+                                    <p class="text-xs text-gray-500">建立20个连接</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-4 text-center">
+                                    <div class="mx-auto bg-green-100 w-12 h-12 rounded-full flex items-center justify-center mb-2">
+                                        <i class="fas fa-star text-green-600"></i>
+                                    </div>
+                                    <p class="font-medium text-gray-900">五星好评</p>
+                                    <p class="text-xs text-gray-500">获得50个赞</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-4 text-center">
+                                    <div class="mx-auto bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mb-2">
+                                        <i class="fas fa-calendar-check text-purple-600"></i>
+                                    </div>
+                                    <p class="font-medium text-gray-900">守时之星</p>
+                                    <p class="text-xs text-gray-500">准时率100%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部导航栏 (移动端) -->
+    <footer class="fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 md:hidden">
+        <div class="flex justify-around">
+            <a href="#home" class="flex flex-col items-center py-2 text-primary">
+                <i class="fas fa-home text-xl"></i>
+                <span class="text-xs mt-1">首页</span>
+            </a>
+            <a href="#explore" class="flex flex-col items-center py-2 text-gray-500">
+                <i class="fas fa-compass text-xl"></i>
+                <span class="text-xs mt-1">发现</span>
+            </a>
+            <a href="#matches" class="flex flex-col items-center py-2 text-gray-500">
+                <i class="fas fa-sync-alt text-xl"></i>
+                <span class="text-xs mt-1">匹配</span>
+            </a>
+            <a href="#messages" class="flex flex-col items-center py-2 text-gray-500">
+                <i class="fas fa-comments text-xl"></i>
+                <span class="text-xs mt-1">消息</span>
+            </a>
+            <a href="#" class="flex flex-col items-center py-2 text-gray-500">
+                <i class="fas fa-user text-xl"></i>
+                <span class="text-xs mt-1">我的</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- 浮动操作按钮 -->
+    <div class="fixed bottom-20 right-6 z-20 md:bottom-6">
+        <button class="bg-primary text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:bg-indigo-700 focus:outline-none">
+            <i class="fas fa-plus text-xl"></i>
+        </button>
+    </div>
+</body>
+</html>
